@@ -44,10 +44,10 @@ A smoke load test verified the system's ability to handle concurrency and rate l
 
 Documentation has been delivered for:
 
-- [Incident Response](file:///Users/soumyadebtripathy/FurnitureOps/docs/INCIDENT_RESPONSE.md)
-- [Backup & Restore](file:///Users/soumyadebtripathy/FurnitureOps/docs/BACKUP_RESTORE.md)
-- [Secret Rotation](file:///Users/soumyadebtripathy/FurnitureOps/docs/SECURITY_OPS.md)
-- [Performance SLOs](file:///Users/soumyadebtripathy/FurnitureOps/docs/PERFORMANCE_SLO.md)
+- [Incident Response](./INCIDENT_RESPONSE.md)
+- [Backup & Restore](./BACKUP_RESTORE.md)
+- [Secret Rotation](./SECURITY_OPS.md)
+- [Performance SLOs](./PERFORMANCE_SLO.md)
 
 ## Verdict
 
