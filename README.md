@@ -172,6 +172,12 @@ These scripts exist in the repository and are runnable locally against a configu
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues should be reported per [SECURITY.md](SECURITY.md) rather than filed as public issues.
 
+## Author
+
+**Ronit Saha**  
+Email: [ronitsaha.edu@gmail.com](mailto:ronitsaha.edu@gmail.com)  
+GitHub: [@RonitSaha](https://github.com/RonitSaha)
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

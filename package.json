@@ -1,6 +1,8 @@
 {
   "name": "furniture-ops",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "High-concurrency e-commerce and inventory management platform with atomic queue-driven consistency",
+  "author": "Ronit Saha <ronitsaha.edu@gmail.com>",
   "private": true,
   "packageManager": "pnpm",
   "scripts": {

@@ -12,7 +12,7 @@
 We take security seriously. If you discover a vulnerability, please report it responsibly:
 
 1.  **Do NOT** open a public issue.
-2.  Email the maintainers directly at [support@furnitureops.com](mailto:support@furnitureops.com) (or the repository owner).
+2.  Email Ronit Saha directly at [ronitsaha.edu@gmail.com](mailto:ronitsaha.edu@gmail.com).
 3.  Include a Proof of Concept (PoC) if possible.
 4.  We will acknowledge receipt within 24 hours and provide a timeline for a fix.
 
