@@ -1,6 +1,6 @@
 # FurnitureOps
 
-[![Build](https://img.shields.io/github/actions/workflow/status/RonitSaha/FurnitureOps/ci.yml?style=flat-square&logo=github&label=build)](https://github.com/RonitSaha/FurnitureOps/actions)
+[![Build](https://img.shields.io/github/actions/workflow/status/ronitsaha11/FurnitureOps/ci.yml?style=flat-square&logo=github&label=build)](https://github.com/ronitsaha11/FurnitureOps/actions)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-1f2328?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-14-1f2328?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2328?style=flat-square)](LICENSE)
@@ -105,7 +105,7 @@ Not included yet. To add:
 ### Setup
 
 ```bash
-git clone https://github.com/RonitSaha/FurnitureOps.git
+git clone https://github.com/ronitsaha11/FurnitureOps.git
 cd FurnitureOps
 pnpm install
 ```
@@ -176,7 +176,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues should be reported per [
 
 **Ronit Saha**  
 Email: [ronitsaha.edu@gmail.com](mailto:ronitsaha.edu@gmail.com)  
-GitHub: [@RonitSaha](https://github.com/RonitSaha)
+GitHub: [@ronitsaha11](https://github.com/ronitsaha11)
 
 ## License
 

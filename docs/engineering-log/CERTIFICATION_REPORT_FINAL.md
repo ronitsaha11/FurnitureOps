@@ -98,4 +98,4 @@ feat(core): production-ready release v1.0
 
 ## 8. Live Repository
 
-https://github.com/RonitSaha/FurnitureOps.git
+https://github.com/ronitsaha11/FurnitureOps.git
