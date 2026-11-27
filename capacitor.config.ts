@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   webDir: 'public', // Placeholder directory required by Capacitor
   server: {
     // ⚠️ CRITICAL: Replace with your actual Vercel Production URL
-    url: 'https://furniture-ops.vercel.app', 
+    url: 'https://furniture-ops-navy.vercel.app', 
     cleartext: true
   },
   android: {

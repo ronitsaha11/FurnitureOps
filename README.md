@@ -4,7 +4,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-1f2328?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-14-1f2328?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1f2328?style=flat-square)](LICENSE)
-[![Deployed on Vercel](https://img.shields.io/badge/Deployed-Vercel-1f2328?style=flat-square&logo=vercel&logoColor=white)](https://furniture-ops.vercel.app)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed-Vercel-1f2328?style=flat-square&logo=vercel&logoColor=white)](https://furniture-ops-navy.vercel.app)
 
 Inventory management backend built around a single hard constraint: stock counts must stay correct under concurrent purchases, retried requests, and partial failures. Everything else in the system — the queue, the locking, the audit trail — exists in service of that one guarantee.
 

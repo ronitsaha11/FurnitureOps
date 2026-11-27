@@ -17,7 +17,7 @@ function createWindow() {
     });
 
     // ⚠️ CRITICAL: Replace with your actual Vercel Production URL
-    const PRODUCTION_URL = 'https://furniture-ops.vercel.app';
+    const PRODUCTION_URL = 'https://furniture-ops-navy.vercel.app';
 
     win.loadURL(PRODUCTION_URL);
 
