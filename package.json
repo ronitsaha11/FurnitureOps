@@ -4,7 +4,12 @@
   "description": "High-concurrency e-commerce and inventory management platform with atomic queue-driven consistency",
   "author": "Ronit Saha <ronitsaha.edu@gmail.com>",
   "private": true,
-  "packageManager": "pnpm",
+  "packageManager": "pnpm@9.15.4",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "unrs-resolver"
+    ]
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
