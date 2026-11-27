@@ -38,6 +38,7 @@ export default function DashboardPage() {
   const { items, isLoading, error } = useInventory();
   const [search, setSearch] = useState('');
   const [user, setUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   // Image search state
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -52,11 +53,36 @@ export default function DashboardPage() {
 
   useEffect(() => {
     const supabase = createBrowserClient();
+    let active = true;
+
+    const syncSession = async (currentUser: User | null) => {
+      if (!active) return;
+      setUser(currentUser);
+      if (!currentUser) {
+        setIsAdmin(false);
+        setIsAdminModalOpen(false);
+        return;
+      }
+      const { data } = await supabase
+        .from('admins')
+        .select('id')
+        .eq('id', currentUser.id)
+        .maybeSingle();
+      if (active) setIsAdmin(Boolean(data));
+    };
+
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user || null));
-    supabase.auth.getSession().then(({ data: { session } }) => setUser(session?.user || null));
-    return () => subscription.unsubscribe();
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      void syncSession(session?.user || null);
+    });
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      void syncSession(session?.user || null);
+    });
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   const handleLogout = async () => {
@@ -154,9 +180,11 @@ export default function DashboardPage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={user.user_metadata.avatar_url} alt="" referrerPolicy="no-referrer" className="h-10 w-10 rounded-full border border-lab-line" />
               )}
-              <button type="button" onClick={() => setIsAdminModalOpen(true)} className={buttonClass.ghost} aria-label="Admin tools">
-                <Settings className="h-4 w-4" /> Admin
-              </button>
+              {isAdmin && (
+                <button type="button" onClick={() => setIsAdminModalOpen(true)} className={buttonClass.ghost} aria-label="Admin tools">
+                  <Settings className="h-4 w-4" /> Admin
+                </button>
+              )}
               <button type="button" onClick={handleLogout} className={buttonClass.ghost}>
                 <LogOut className="h-4 w-4" /> Sign out
               </button>
@@ -295,7 +323,7 @@ export default function DashboardPage() {
       <InventoryModal isOpen={isItemModalOpen} onClose={() => setIsItemModalOpen(false)} onSuccess={() => {}} editingItem={editingItem} />
 
       <Suspense fallback={null}>
-        {isAdminModalOpen && <AdminToolsDeferred isOpen={isAdminModalOpen} onClose={() => setIsAdminModalOpen(false)} onSuccess={() => {}} />}
+        {isAdmin && isAdminModalOpen && <AdminToolsDeferred isOpen={isAdminModalOpen} onClose={() => setIsAdminModalOpen(false)} onSuccess={() => {}} />}
       </Suspense>
     </main>
   );
