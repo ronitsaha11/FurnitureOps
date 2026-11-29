@@ -21,7 +21,7 @@ const JWKS = supabaseUrl
   ? createRemoteJWKSet(new URL(`${supabaseUrl}/auth/v1/.well-known/jwks.json`))
   : null;
 
-export async function validateAdminRequest(request: Request) {
+export async function validateAuthenticatedRequest(request: Request) {
   const authHeader = request.headers.get('Authorization');
   if (!authHeader) {
     throw new Error('Missing Token');
@@ -108,17 +108,23 @@ export async function validateAdminRequest(request: Request) {
     }
   }
 
+  return { id: userId!, email: userEmail, role: userRole };
+}
+
+export async function validateAdminRequest(request: Request) {
+  const user = await validateAuthenticatedRequest(request);
+
   // 🛡️ STEP 3: Admin table verification (defense in depth — ALWAYS executed)
   const supabase = getServiceSupabase();
   const { data: admin } = await supabase
     .from('admins')
     .select('id')
-    .eq('id', userId!)
+    .eq('id', user.id)
     .single();
 
   if (!admin) {
     throw new Error('Unauthorized: User is not an Admin');
   }
 
-  return { id: userId!, email: userEmail, role: userRole };
+  return user;
 }

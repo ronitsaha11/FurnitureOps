@@ -1,5 +1,5 @@
 import { getServiceSupabase } from '@/lib/supabase';
-import { validateAdminRequest } from '@/lib/auth-guard';
+import { validateAuthenticatedRequest } from '@/lib/auth-guard';
 import { NextResponse } from 'next/server';
 
 export const revalidate = 5;
@@ -20,7 +20,7 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
-    const user = await validateAdminRequest(req);
+    const user = await validateAuthenticatedRequest(req);
     const body = await req.json();
     const { name, price, origin, quantity_available, image_url } = body;
 

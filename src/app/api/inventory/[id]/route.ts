@@ -1,5 +1,5 @@
 import { getServiceSupabase } from '@/lib/supabase';
-import { validateAdminRequest } from '@/lib/auth-guard';
+import { validateAuthenticatedRequest } from '@/lib/auth-guard';
 import { NextResponse } from 'next/server';
 import { logger } from '@/lib/logger';
 
@@ -9,7 +9,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   const startTime = Date.now();
   const requestId = crypto.randomUUID();
   try {
-    const user = await validateAdminRequest(req);
+    const user = await validateAuthenticatedRequest(req);
     const body = await req.json();
 
     // 0. Idempotency Check
@@ -174,7 +174,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
 
 export async function DELETE(req: Request, { params }: { params: { id: string } }) {
   try {
-    const user = await validateAdminRequest(req);
+    const user = await validateAuthenticatedRequest(req);
     const supabase = getServiceSupabase();
 
     const { error } = await supabase
